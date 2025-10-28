@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>할일 앱</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <header class="app__header">
+        <h1 id="app-title">할일 목록</h1>
+        <form id="todo-form" class="todo-form" autocomplete="off" aria-label="할일 추가 폼">
+          <label for="todo-input" class="sr-only">할일 내용</label>
+          <input id="todo-input" name="todo" type="text" placeholder="할일을 입력하세요..." aria-describedby="todo-help" maxlength="200" required />
+          <button type="submit" class="btn" aria-label="할일 추가">추가</button>
+        </form>
+        <p id="todo-help" class="help">Enter 로 추가, 항목의 체크박스로 완료를 토글할 수 있어요.</p>
+      </header>
+
+      <section class="toolbar" aria-label="도구 모음">
+        <div class="filters" role="tablist" aria-label="필터">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
+          <button class="filter" data-filter="active" role="tab" aria-selected="false">진행중</button>
+          <button class="filter" data-filter="completed" role="tab" aria-selected="false">완료</button>
+        </div>
+        <button id="clear-completed" class="btn btn--ghost" aria-label="완료 항목 모두 삭제">완료 삭제</button>
+      </section>
+
+      <section aria-live="polite" aria-atomic="true">
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo" data-id="">
+        <label class="todo__left">
+          <input class="todo__checkbox" type="checkbox" aria-label="완료 토글" />
+          <span class="todo__text"></span>
+        </label>
+        <div class="todo__actions">
+          <button class="icon-btn edit" aria-label="편집">✏️</button>
+          <button class="icon-btn delete" aria-label="삭제">🗑️</button>
+        </div>
+      </li>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+  </html>
+
+
